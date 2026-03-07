@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technical Armory | Bhagath Krishna</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Outfit:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .tools-page {
+            background: #0a001a;
+            color: #d1b3ff;
+            background-image: repeating-linear-gradient(45deg, rgba(160, 32, 240, 0.02) 0px, rgba(160, 32, 240, 0.02) 1px, transparent 1px, transparent 10px);
+        }
+
+        .armory-header {
+            padding: 100px 0 50px;
+            text-align: center;
+            border-bottom: 1px solid #a020f0;
+        }
+
+        .tool-category {
+            margin: 40px 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .tool-voxel {
+            background: #1a0033;
+            border: 1px solid #a020f0;
+            padding: 20px;
+            text-align: center;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .tool-voxel:hover {
+            transform: scale(1.05) rotate(1deg);
+            box-shadow: 0 0 20px rgba(160, 32, 240, 0.4);
+            z-index: 10;
+        }
+
+        .tool-voxel i {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #a020f0;
+        }
+
+        .purple-glow {
+            color: #d1b3ff;
+            text-shadow: 0 0 10px #a020f0;
+        }
+
+        .back-nav {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            color: #a020f0;
+            text-decoration: none;
+            font-family: var(--font-heading);
+            z-index: 100;
+        }
+    </style>
+</head>
+
+<body class="tools-page">
+    <a href="index.html" class="back-nav"><i class="fa-solid fa-wrench"></i> EXIT ARMORY</a>
+    <div class="container">
+        <header class="armory-header">
+            <h1 class="purple-glow">TECHNICAL ARMORY</h1>
+            <p>Mastering the Digital Blackbox</p>
+        </header>
+
+        <h2 class="purple-glow" style="margin-top: 40px;">// DEFENSIVE ARSENAL</h2>
+        <div class="tool-category">
+            <div class="tool-voxel"><i class="fa-solid fa-user-shield"></i>
+                <h4>Burp Suite</h4>
+            </div>
+            <div class="tool-voxel"><i class="fa-solid fa-spider"></i>
+                <h4>OWASP ZAP</h4>
+            </div>
+            <div class="tool-voxel"><i class="fa-solid fa-magnifying-glass"></i>
+                <h4>Ghidra</h4>
+            </div>
+        </div>
+
+        <h2 class="purple-glow" style="margin-top: 40px;">// OFFENSIVE ARSENAL</h2>
+        <div class="tool-category">
+            <div class="tool-voxel"><i class="fa-solid fa-skull"></i>
+                <h4>Metasploit</h4>
+            </div>
+            <div class="tool-voxel"><i class="fa-solid fa-satellite-dish"></i>
+                <h4>Nmap</h4>
+            </div>
+            <div class="tool-voxel"><i class="fa-solid fa-mask"></i>
+                <h4>Social-Engineer Toolkit</h4>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

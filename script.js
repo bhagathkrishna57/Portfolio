@@ -1,20 +1,31 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Custom Cursor Logic
+    // Force scroll to top on refresh
+    if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+    }
+    window.scrollTo(0, 0);
+
+    // Custom Cursor Logic (Only for mouse users)
     const cursorDot = document.querySelector('[data-cursor-dot]');
     const cursorOutline = document.querySelector('[data-cursor-outline]');
 
-    window.addEventListener('mousemove', function (e) {
-        const posX = e.clientX;
-        const posY = e.clientY;
+    if (window.matchMedia("(pointer: fine)").matches) {
+        window.addEventListener('mousemove', function (e) {
+            const posX = e.clientX;
+            const posY = e.clientY;
 
-        cursorDot.style.left = `${posX}px`;
-        cursorDot.style.top = `${posY}px`;
+            cursorDot.style.left = `${posX}px`;
+            cursorDot.style.top = `${posY}px`;
 
-        cursorOutline.animate({
-            left: `${posX}px`,
-            top: `${posY}px`
-        }, { duration: 500, fill: "forwards" });
-    });
+            cursorOutline.animate({
+                left: `${posX}px`,
+                top: `${posY}px`
+            }, { duration: 500, fill: "forwards" });
+        });
+    } else {
+        cursorDot.style.display = 'none';
+        cursorOutline.style.display = 'none';
+    }
 
     // Mobile Navigation Toggle
     const hamburger = document.querySelector(".hamburger");
@@ -102,6 +113,60 @@ document.addEventListener('DOMContentLoaded', () => {
 
     observer.observe(skillsSection);
 
-    // Smooth scroll for anchor links (already handled by CSS scroll-behavior: smooth, 
-    // but just in case for older browsers or complex behaviors)
+    // Apple-style Scroll Animation Logic
+    const stickyContainer = document.querySelector('.sticky-container');
+    const scrollScaleTarget = document.querySelector('.scroll-scale-target');
+    const revealTexts = document.querySelectorAll('.reveal-text');
+
+    window.addEventListener('scroll', () => {
+        if (!stickyContainer) return;
+
+        const containerRect = stickyContainer.getBoundingClientRect();
+        const containerTop = containerRect.top;
+        const containerHeight = containerRect.height;
+        const viewportHeight = window.innerHeight;
+
+        // Calculate progress (0 to 1) within the sticky container
+        let progress = -containerTop / (containerHeight - viewportHeight);
+        progress = Math.max(0, Math.min(1, progress));
+
+        // 1. Scale and Rotate the Cyber Shield based on scroll
+        if (scrollScaleTarget) {
+            const scale = 1 + progress * 5; // Scales from 1x to 6x
+            const opacity = 1 - (progress * 1.5); // Fades out as it zooms in
+            const rotate = progress * 45; // Subtle rotate
+
+            scrollScaleTarget.style.transform = `scale(${scale}) rotate(${rotate}deg)`;
+            scrollScaleTarget.style.opacity = opacity > 0 ? opacity : 0;
+        }
+
+        // 2. Reveal texts at specific milestones
+        revealTexts.forEach((text, index) => {
+            const milestone = (index + 1) * 0.25; // Reveal at 25%, 50%, etc.
+            if (progress > milestone - 0.1 && progress < milestone + 0.3) {
+                text.classList.add('visible');
+            } else {
+                text.classList.remove('visible');
+            }
+        });
+    });
+
+    // Back to Top Logic
+    const backToTopBtn = document.querySelector('#back-to-top');
+    if (backToTopBtn) {
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 800) {
+                backToTopBtn.classList.add('show');
+            } else {
+                backToTopBtn.classList.remove('show');
+            }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    }
 });

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research Laboratory | Bhagath Krishna</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Outfit:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .research-page {
+            background: #000510;
+            color: #e0e0e0;
+            background-image: radial-gradient(circle at 50% 50%, #001a33 0%, #000510 100%);
+        }
+
+        .lab-header {
+            padding: 100px 0 50px;
+            text-align: center;
+            border-bottom: 1px solid #0044cc;
+        }
+
+        .research-card {
+            background: rgba(0, 68, 204, 0.05);
+            border: 1px solid rgba(0, 68, 204, 0.2);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .research-card:hover {
+            border-color: #0088ff;
+            background: rgba(0, 68, 204, 0.1);
+        }
+
+        .research-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #0088ff, transparent);
+            animation: scan-line 3s infinite;
+        }
+
+        @keyframes scan-line {
+            0% {
+                transform: translateX(-100%);
+            }
+
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        .blue-glow {
+            color: #0088ff;
+            text-shadow: 0 0 10px rgba(0, 136, 255, 0.5);
+        }
+
+        .data-point {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 15px 0;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 5px;
+        }
+
+        .data-point i {
+            color: #0088ff;
+        }
+
+        .back-nav {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            color: #0088ff;
+            text-decoration: none;
+            font-family: var(--font-heading);
+            z-index: 100;
+        }
+    </style>
+</head>
+
+<body class="research-page">
+    <a href="index.html" class="back-nav"><i class="fa-solid fa-microscope"></i> RETURN TO MAIN OPS</a>
+    <div class="container">
+        <header class="lab-header">
+            <h1 class="blue-glow">CYBER RESEARCH LAB</h1>
+            <p>Analyzing Emerging Threats & Defensive Frameworks</p>
+        </header>
+
+        <div class="research-card">
+            <h2 class="blue-glow">01. Threat Vector Analysis</h2>
+            <div class="data-point">
+                <i class="fa-solid fa-code-branch"></i>
+                <p>Zero-Day vulnerability research in modern web architectures.</p>
+            </div>
+            <div class="data-point">
+                <i class="fa-solid fa-bug-slash"></i>
+                <p>Deep packet inspection (DPI) and malware behavior tracking.</p>
+            </div>
+        </div>
+
+        <div class="research-card">
+            <h2 class="blue-glow">02. Cryptographic Security</h2>
+            <div class="data-point">
+                <i class="fa-solid fa-key"></i>
+                <p>Evaluating AES and RSA implementations in decentralized systems.</p>
+            </div>
+            <div class="data-point">
+                <i class="fa-solid fa-lock"></i>
+                <p>Researching post-quantum cryptographic resilience.</p>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

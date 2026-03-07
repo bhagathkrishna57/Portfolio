@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Gaming Stats & Achievements - Bhagath Krishna">
+    <title>Combat Log | Bhagath Krishna</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Outfit:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .gaming-page {
+            background: #050505;
+            min-height: 100vh;
+            color: #fff;
+            background-image:
+                linear-gradient(rgba(255, 165, 0, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 165, 0, 0.03) 1px, transparent 1px);
+            background-size: 30px 30px;
+            overflow-x: hidden;
+        }
+
+        /* Scanline Overlay Effect */
+        .gaming-page::after {
+            content: " ";
+            display: block;
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 2000;
+            background-size: 100% 2px, 3px 100%;
+            pointer-events: none;
+            opacity: 0.3;
+        }
+
+        .battle-header {
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #050505 100%),
+                url('https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            text-align: center;
+            border-bottom: 2px solid #ffa500;
+            animation: header-flicker 2s infinite alternate;
+        }
+
+        @keyframes header-flicker {
+            0% {
+                border-bottom-color: #ffa500;
+            }
+
+            100% {
+                border-bottom-color: #ff4b2b;
+                filter: brightness(1.2);
+            }
+        }
+
+        .battle-tag {
+            background: #ffa500;
+            color: #000;
+            padding: 5px 20px;
+            font-family: var(--font-heading);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            display: inline-block;
+            animation: slide-right-reveal 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slide-right-reveal {
+            from {
+                transform: translateX(-100px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+            padding: 40px 0;
+        }
+
+        .game-card {
+            background: #111;
+            border: 1px solid #333;
+            border-bottom: 4px solid #333;
+            padding: 0;
+            overflow: hidden;
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .game-card.active {
+            animation: level-up 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes level-up {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .game-card.ff {
+            border-bottom-color: #ff4b2b;
+            animation-delay: 0.2s;
+        }
+
+        .game-card.bgmi {
+            border-bottom-color: #ffa500;
+            animation-delay: 0.4s;
+        }
+
+        .game-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+            border-color: #555;
+        }
+
+        .game-card.ff:hover {
+            box-shadow: 0 0 30px rgba(255, 75, 43, 0.2);
+        }
+
+        .game-card.bgmi:hover {
+            box-shadow: 0 0 30px rgba(255, 165, 0, 0.2);
+        }
+
+        .game-banner {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+            background-image: linear-gradient(to top, #111, transparent);
+        }
+
+        .game-banner h2 {
+            font-size: 3rem;
+            letter-spacing: 5px;
+            text-shadow: 0 0 20px currentColor;
+            animation: text-pulse 2s infinite ease-in-out;
+        }
+
+        @keyframes text-pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                filter: brightness(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+                filter: brightness(1.5);
+            }
+        }
+
+        .stats-table {
+            width: 100%;
+            padding: 20px;
+            border-collapse: separate;
+            border-spacing: 0 10px;
+        }
+
+        .stats-row {
+            background: rgba(255, 255, 255, 0.03);
+            display: flex;
+            justify-content: space-between;
+            padding: 15px;
+            border-left: 2px solid transparent;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-row::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 0;
+            background: rgba(255, 255, 255, 0.05);
+            transition: 0.3s;
+        }
+
+        .stats-row:hover::after {
+            width: 100%;
+        }
+
+        .ff .stats-row {
+            border-left-color: #ff4b2b;
+        }
+
+        .bgmi .stats-row {
+            border-left-color: #ffa500;
+        }
+
+        .stat-label {
+            font-family: var(--font-heading);
+            color: #888;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+        }
+
+        .stat-value {
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .back-to-lobby {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            padding: 10px 20px;
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid #333;
+            color: #fff;
+            font-family: var(--font-heading);
+            z-index: 100;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .back-to-lobby:hover {
+            background: #fff;
+            color: #000;
+        }
+
+        .achievement-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 15px;
+            background: rgba(255, 215, 0, 0.05);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 5px;
+            margin: 5px;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .achievement-badge i {
+            color: #ffd700;
+        }
+
+        .achievement-badge:hover {
+            background: rgba(255, 215, 0, 0.2);
+            transform: rotate(-2deg) scale(1.1);
+        }
+    </style>
+</head>
+
+<body class="gaming-page">
+    <div class="cursor-dot" data-cursor-dot></div>
+    <div class="cursor-outline" data-cursor-outline></div>
+
+    <a href="index.html" class="back-to-lobby"><i class="fa-solid fa-chevron-left"></i> BACK TO LOBBY</a>
+
+    <header class="battle-header">
+        <div class="container">
+            <span class="battle-tag">Player Profile</span>
+            <h1
+                style="font-size: 4rem; text-transform: uppercase; letter-spacing: 5px; text-shadow: 0 0 30px rgba(255,165,0,0.5);">
+                Gaming Arsenal</h1>
+            <p style="color: #aaa; font-family: var(--font-heading); margin-top: 10px;">Dominating Battle Royales |
+                Strategic Combat
+                Expert</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="game-grid">
+            <!-- Free Fire Section -->
+            <div class="game-card ff reveal active">
+                <div class="game-banner"
+                    style="background-image: linear-gradient(to top, #111, transparent), url('https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=2070&auto=format&fit=crop');">
+                    <h2 style="color: #ff4b2b;">FREE FIRE</h2>
+                </div>
+                <div class="stats-table">
+                    <div class="stats-row">
+                        <span class="stat-label">Rank</span>
+                        <span class="stat-value" style="color: #ff4b2b;">Grandmaster</span>
+                    </div>
+                    <div class="stats-row">
+                        <span class="stat-label">Play Style</span>
+                        <span class="stat-value">Aggressive Rusher</span>
+                    </div>
+                    <div class="stats-row">
+                        <span class="stat-label">Main Role</span>
+                        <span class="stat-value">Entry Fragger</span>
+                    </div>
+                    <div class="stats-row" style="flex-direction: column;">
+                        <span class="stat-label" style="margin-bottom: 10px;">Achievements</span>
+                        <div>
+                            <span class="achievement-badge"><i class="fa-solid fa-crown"></i> MVP 500+</span>
+                            <span class="achievement-badge"><i class="fa-solid fa-headshot"></i> 65% HS Rate</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BGMI Section -->
+            <div class="game-card bgmi reveal active">
+                <div class="game-banner"
+                    style="background-image: linear-gradient(to top, #111, transparent), url('https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=2070&auto=format&fit=crop');">
+                    <h2 style="color: #ffa500;">BGMI</h2>
+                </div>
+                <div class="stats-table">
+                    <div class="stats-row">
+                        <span class="stat-label">Rank</span>
+                        <span class="stat-value" style="color: #ffa500;">Ace Dominator</span>
+                    </div>
+                    <div class="stats-row">
+                        <span class="stat-label">Preference</span>
+                        <span class="stat-value">Sniper / DMR</span>
+                    </div>
+                    <div class="stats-row">
+                        <span class="stat-label">Map Specialist</span>
+                        <span class="stat-value">Erangel / Miramar</span>
+                    </div>
+                    <div class="stats-row" style="flex-direction: column;">
+                        <span class="stat-label" style="margin-bottom: 10px;">Achievements</span>
+                        <div>
+                            <span class="achievement-badge"><i class="fa-solid fa-award"></i> Winner Winner</span>
+                            <span class="achievement-badge"><i class="fa-solid fa-bullseye"></i> Long Range Pro</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="reveal"
+            style="background: rgba(255,255,255,0.02); padding: 40px; border: 1px dashed #333; margin-top: 40px; text-align: center;">
+            <h3 style="font-family: var(--font-heading); color: #ffa500; margin-bottom: 20px;">EQUIPMENT MANIFEST</h3>
+            <div style="display: flex; justify-content: center; gap: 30px; flex-wrap: wrap;">
+                <div style="text-align: center;">
+                    <i class="fa-solid fa-mobile-screen-button"
+                        style="font-size: 2rem; margin-bottom: 10px; display: block;"></i>
+                    <span style="font-size: 0.8rem; color: #888;">Low Latency Device</span>
+                </div>
+                <div style="text-align: center;">
+                    <i class="fa-solid fa-headphones" style="font-size: 2rem; margin-bottom: 10px; display: block;"></i>
+                    <span style="font-size: 0.8rem; color: #888;">Spatial Audio</span>
+                </div>
+                <div style="text-align: center;">
+                    <i class="fa-solid fa-wifi" style="font-size: 2rem; margin-bottom: 10px; display: block;"></i>
+                    <span style="font-size: 0.8rem; color: #888;">Fixed Fiber Optic</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer
+        style="text-align: center; padding: 60px 0; color: #444; font-family: var(--font-heading); font-size: 0.8rem;">
+        // STATUS: ONLINE | SERVER: GLOBAL_OPS //
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

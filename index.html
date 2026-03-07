@@ -43,17 +43,44 @@
     <main>
         <section id="home" class="hero">
             <div class="hero-content">
-                <p class="greeting">Hello, world! I am</p>
-                <h1 class="glitch" data-text="BHAGATH KRISHNA">BHAGATH KRISHNA</h1>
-                <h2 class="typing-text">Ethical Hacker | Cybersecurity Student | CTF Player</h2>
-                <div class="cta-buttons">
-                    <a href="#about" class="btn btn-primary">About Me</a>
-                    <a href="#skills" class="btn btn-secondary">My Skills</a>
+                <p class="greeting scroll-reveal active">Bhagath Krishna presents</p>
+                <h1 id="hero-name">
+                    <span class="reveal-letter">B</span><span class="reveal-letter">H</span><span
+                        class="reveal-letter">A</span><span class="reveal-letter">G</span><span
+                        class="reveal-letter">A</span><span class="reveal-letter">T</span><span
+                        class="reveal-letter">H</span><span class="reveal-letter">&nbsp;</span><span
+                        class="reveal-letter">K</span><span class="reveal-letter">R</span><span
+                        class="reveal-letter">I</span><span class="reveal-letter">S</span><span
+                        class="reveal-letter">H</span><span class="reveal-letter">N</span><span
+                        class="reveal-letter">A</span>
+                </h1>
+                <h2 class="typing-text" style="font-weight: 300; letter-spacing: 2px;">SECURE. PROTECT. DEFEND.</h2>
+                <div class="cta-buttons scroll-reveal active" style="margin-top: 40px;">
+                    <a href="details.html" class="btn btn-primary" style="border-radius: 50px;">Access Intelligence
+                        Briefing</a>
+                    <a href="#about" class="btn btn-secondary" style="border-radius: 50px;">Personnel File</a>
                 </div>
             </div>
             <div class="hero-visual">
-                <!-- Can place the generated image here or a CSS animation -->
-                <div class="scanner"></div>
+                <div class="scanner" style="opacity: 0.3;"></div>
+            </div>
+        </section>
+
+        <!-- Apple-style Immersive Section -->
+        <section class="sticky-container">
+            <div class="sticky-element">
+                <div class="immersive-visual scroll-scale-target">
+                    <div class="cyber-shield">
+                        <div class="core"></div>
+                        <div class="ring"></div>
+                        <div class="ring"></div>
+                    </div>
+                </div>
+                <div class="immersive-text">
+                    <h2 class="reveal-text" data-scroll-speed="2">Advanced Threat Defense</h2>
+                    <p class="reveal-text" data-scroll-speed="1.5">Elite penetration testing for modern infrastructures.
+                    </p>
+                </div>
             </div>
         </section>
 
@@ -189,10 +216,18 @@
             <div class="container">
                 <h2 class="section-title">🎮 Interests</h2>
                 <div class="interests-grid">
-                    <div class="interest-tag">Ethical Hacking</div>
-                    <div class="interest-tag">Cybersecurity Research</div>
-                    <div class="interest-tag">Gaming (Free Fire & BGMI)</div>
-                    <div class="interest-tag">Learning Security Tools</div>
+                    <a href="details.html" class="interest-tag"
+                        style="border-color: var(--accent); color: var(--accent);">Ethical Hacking <i
+                            class="fa-solid fa-external-link" style="font-size: 0.7rem; margin-left: 5px;"></i></a>
+                    <a href="research.html" class="interest-tag"
+                        style="border-color: #0088ff; color: #0088ff;">Cybersecurity Research <i
+                            class="fa-solid fa-external-link" style="font-size: 0.7rem; margin-left: 5px;"></i></a>
+                    <a href="gaming.html" class="interest-tag" style="border-color: #ffa500; color: #ffa500;">Gaming
+                        (Free Fire & BGMI) <i class="fa-solid fa-external-link"
+                            style="font-size: 0.7rem; margin-left: 5px;"></i></a>
+                    <a href="tools.html" class="interest-tag" style="border-color: #a020f0; color: #a020f0;">Learning
+                        Security Tools <i class="fa-solid fa-external-link"
+                            style="font-size: 0.7rem; margin-left: 5px;"></i></a>
                 </div>
             </div>
         </section>
@@ -211,6 +246,10 @@
             </div>
         </footer>
     </main>
+
+    <button id="back-to-top" class="back-to-top" aria-label="Back to Top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
 
     <script src="script.js"></script>
 </body>
